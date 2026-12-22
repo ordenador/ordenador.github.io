@@ -130,6 +130,7 @@ dl {
 }
 .download-pdf-btn {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   justify-content: center;
   gap: 9px;
@@ -601,12 +602,25 @@ dd {
   .highlights-section p {
     letter-spacing: -0.01em;
   }
-  /* Keep Experience within the first screen, even if one more line wraps. */
+  .site-toolbar {
+    gap: 4px;
+  }
+  .toolbar-actions {
+    gap: 2px;
+  }
+  .download-pdf-btn {
+    font-size: 12px;
+    padding: 9px 8px;
+  }
+  /* Keep Experience within the first screen, also where text renders wider. */
   .resume {
     padding-top: 8px;
   }
   .profile-section {
     margin: 12px 0 14px;
+  }
+  .profile-section a {
+    display: inline;
   }
   .main-content-grid {
     gap: 18px;

@@ -21,7 +21,7 @@ SOURCE_CONTENT = ('.experience-item h3, .experience-item .institution-name, .exp
                   '.experience-item .entry-period, .experience-item .description-list li, .education-item h3, .education-item p, '
                   '.profile-section > div, .skill-group h3, .skill-group p, .certification-group h3, '
                   '.certification-group li, .languages-section dt, .languages-section dd, .interests-section p')
-EXPECTED_SCREEN_CSS = '52210edce31acd1d38a5901d9db767f2f58940e589ae0eee02f3137bec4010c6'
+EXPECTED_SCREEN_CSS = '54b5dd2b41d16bbda877f93ef7959b72fc1af2055d9dae2e282136fa61a6f29f'
 PDF_PATHS = [
     '/mario_faundez_cv.es.pdf', '/mario_faundez_cv.en.pdf',
     '/mario_faundez_cv.pdf', '/cv/ia-aplicada/mario_faundez_cv.es.pdf',
