@@ -96,7 +96,7 @@ export const resumeData = {
       title: 'Creación de Kairos',
       story: { href: 'https://mfaundez.com/#kairos', label: 'Ver historia' },
       detail:
-        'Cada equipo tenía que ver por su cuenta el acceso a los modelos, los permisos y los costos. Creé Kairos para resolver eso una sola vez.',
+        'Cada equipo tenía que ver por su cuenta el acceso a los modelos, los permisos y los costos. Creé Kairos como un autoservicio, para que pudieran avanzar sin depender de tickets.',
     },
     {
       title: 'Trabajo con otras áreas',

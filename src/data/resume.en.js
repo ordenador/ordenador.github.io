@@ -19,7 +19,7 @@ export const resumeData = {
       title: 'Building Kairos from scratch',
       story: { href: 'https://mfaundez.com/en/#kairos', label: 'Read story' },
       detail:
-        'Each team had to work out model access, permissions and costs on its own. I created Kairos to solve that once.',
+        'Each team had to work out model access, permissions and costs on its own. I created Kairos as a self-service platform so they could move forward without waiting on tickets.',
     },
     {
       title: 'Working with other teams',
