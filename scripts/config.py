@@ -21,7 +21,7 @@ PDF_CONFIG = {
     'prefer_css_page_size': True,
     'display_header_footer': True,
     'header_template': '<span></span>',
-    'footer_template': '<div style="font:8px system-ui,sans-serif;color:#535761;text-align:center;width:100%">Mario Faúndez · <span class="pageNumber"></span> / <span class="totalPages"></span></div>',
+    'footer_template': '<div style="font:8.5pt Arial,sans-serif;color:#535761;text-align:center;width:100%">Mario Faúndez · <span class="pageNumber"></span> / <span class="totalPages"></span></div>',
     'tagged': True
 }
 

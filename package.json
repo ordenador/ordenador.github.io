@@ -12,6 +12,7 @@
     "lint": "eslint src entry-server.jsx site.config.mjs scripts/prerender.mjs vite.config.js",
     "lint:fix": "eslint src entry-server.jsx site.config.mjs scripts/prerender.mjs vite.config.js --fix",
     "format": "prettier --write \"src/**/*.{js,jsx,json,md}\"",
+    "applications": "uv run python scripts/applications.py",
     "check:site": "uv run python scripts/check_site.py"
   },
   "dependencies": {

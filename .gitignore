@@ -101,3 +101,6 @@ build/
 # Build output (deployed by CI, not committed)
 dist/
 docs/
+
+# Local application PDFs and review captures
+/output/

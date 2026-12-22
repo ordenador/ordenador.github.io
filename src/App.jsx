@@ -54,10 +54,32 @@ export default function App() {
         tabIndex="-1"
         data-experience-count={data.experience.length}
       >
-        <p className="document-type">{labels.resume}</p>
         <Header />
         <Profile />
         <div className="main-content-grid">
+          <section className="highlights-section" aria-labelledby="highlights-title">
+            <h2 id="highlights-title" className="section-title">
+              {labels.sections.highlights}
+            </h2>
+            {data.highlights.map(({ title, detail, story }) => (
+              <div className="skill-group" key={title}>
+                <div className="highlight-heading">
+                  <h3>{title}</h3>
+                  {story && (
+                    <a
+                      className="story-link"
+                      href={story.href}
+                      aria-label={story.label + ' · Kairos'}
+                    >
+                      {story.label}
+                      <Icon name="external" />
+                    </a>
+                  )}
+                </div>
+                <p>{detail}</p>
+              </div>
+            ))}
+          </section>
           <Experience />
           <aside
             aria-label={locale === 'es' ? 'Formación y capacidades' : 'Education and capabilities'}

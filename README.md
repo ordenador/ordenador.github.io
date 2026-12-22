@@ -45,12 +45,10 @@ then all PDFs. Rebuilding the web removes old PDFs; generate them again afterwar
   the requested language, removing `cv`; they never relabel Spanish variant data
   as English. Variants are omitted from the sitemap and receive client `noindex`;
   unlisted URLs are not private access control.
-- The first three career entries are immediately visible. Native HTML details
-  expose earlier roles without JavaScript. Printing and PDF exports include all
-  roles, regardless of the disclosure state.
-- Company name `Finalis`, dates and contact details are preserved from the existing
-  CV. The `Finalls` spelling and additional ARS entry on mfaundez.com remain an
-  editorial confirmation item, not inferred corrections here.
+- Wide screens show the whole career. On phones the first three entries are
+  visible and native HTML details expose earlier roles without JavaScript.
+  Printing and PDF exports include all roles, regardless of the disclosure state.
+- Keep job titles and dates aligned across this CV, mfaundez.com and LinkedIn.
 
 ## Static HTML and SEO
 
@@ -95,12 +93,12 @@ Public filenames are preserved:
 - `/mario_faundez_cv.pdf` — byte-for-byte alias of English
 - `/cv/ia-aplicada/mario_faundez_cv.es.pdf`
 
-A complete CV currently spans **two A4 pages** in each language, with all nine
+A complete CV currently spans **two A4 pages** in each language, with all ten
 roles. Both pages share 16mm margins and equal-width column axes. The first page
-places education/current role on the left and profile/capabilities, the preceding
-role and interests on the right. The second page continues the seven older roles
-across both columns, with certifications and languages. Whole blocks are measured
-at paper width to fill the first page and balance the continuation. Do not cap export pages or remove facts
+places the profile, the two latest roles and links on the left, and achievements,
+capabilities and education on the right. The second page continues the eight older
+roles across both columns, with certifications, languages and interests. Whole
+blocks are measured at paper width to balance the continuation. Do not cap export pages or remove facts
 to meet a count: the two-page acceptance regression means a content/layout change
 needs review if pagination grows.
 

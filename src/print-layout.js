@@ -27,10 +27,6 @@ export function installPrintLayout() {
     const roles = [...resume.querySelectorAll('.experience-item')];
     function moveNode(node, parent) {
       if (!node) return;
-      if (positions.some(([existing]) => existing === node)) {
-        parent.appendChild(node);
-        return;
-      }
       const marker = document.createComment('print section position');
       node.before(marker);
       positions.push([node, marker]);
@@ -41,24 +37,14 @@ export function installPrintLayout() {
     }
     const history = resume.querySelector('.career-history');
     active = { columns, positions, history, historyWasOpen: history?.open };
-    move('.education-section', left);
+    // Keep the two GenOps positions together, in order, after the profile.
+    move('.profile-section', left);
     move('.experience-section', left);
-    for (const selector of [
-      '.profile-section',
-      '.findme-section',
-      '.skills-section',
-      '.languages-section',
-      '.interests-section',
-    ])
+    move('.findme-section', left);
+    for (const selector of ['.highlights-section', '.skills-section', '.education-section'])
       move(selector, right);
     resume.appendChild(columns);
-    // Measure at the paper width declared by print.css, independently of the
-    // screen viewport. A4 minus the two 16 mm margins leaves 265 mm in height.
-    const pxPerMm = columns.getBoundingClientRect().width / 178;
-    const pageHeight = 265 * pxPerMm;
-    const career = resume.querySelector('.experience-section');
-    const roleParent = roles[0]?.parentElement;
-    const earlier = roles.slice(1);
+    const remaining = roles.slice(2);
     const continuation = document.createElement('div');
     continuation.className = 'print-continuation';
     const continuedColumns = document.createElement('div');
@@ -77,49 +63,9 @@ export function installPrintLayout() {
     continuation.appendChild(continuedColumns);
     resume.appendChild(continuation);
     active.continuation = continuation;
-    earlier.forEach((node) => moveNode(node, continuedLeft));
-    move('.certification-section', continuedRight);
-    // Fill the first career column only with whole entries that actually fit.
-    // Leave a small safety allowance for Chromium's page fragmentation rounding.
-    for (const node of earlier) {
-      roleParent.appendChild(node);
-      const bottom = career.getBoundingClientRect().bottom - resume.getBoundingClientRect().top;
-      if (bottom > pageHeight - 8) {
-        continuedLeft.appendChild(node);
-        break;
-      }
-    }
-    // The shorter supporting column can carry the next chronological role.
-    // Move compact secondary sections to the continuation before measuring it.
-    for (const selector of ['.languages-section', '.interests-section'])
+    remaining.forEach((node) => moveNode(node, continuedLeft));
+    for (const selector of ['.certification-section', '.languages-section', '.interests-section'])
       move(selector, continuedRight);
-    const firstRightCareer = document.createElement('section');
-    firstRightCareer.className = 'print-first-career';
-    const rightTitle = continuedLeft.firstElementChild.cloneNode(true);
-    firstRightCareer.appendChild(rightTitle);
-    right.appendChild(firstRightCareer);
-    for (const node of earlier.filter((entry) => !career.contains(entry))) {
-      firstRightCareer.appendChild(node);
-      const bottom =
-        firstRightCareer.getBoundingClientRect().bottom - resume.getBoundingClientRect().top;
-      if (bottom > pageHeight - 8) {
-        continuedLeft.appendChild(node);
-        break;
-      }
-    }
-    if (firstRightCareer.children.length === 1) firstRightCareer.remove();
-    const interests = resume.querySelector('.interests-section');
-    if (interests) {
-      right.appendChild(interests);
-      if (
-        right.getBoundingClientRect().bottom - resume.getBoundingClientRect().top >
-        pageHeight - 8
-      )
-        continuedRight.appendChild(interests);
-    }
-    const remaining = earlier.filter(
-      (node) => !career.contains(node) && !firstRightCareer.contains(node)
-    );
     let bestSplit = 0;
     let bestHeight = Infinity;
     // Preserve career reading order, balancing measured block heights rather

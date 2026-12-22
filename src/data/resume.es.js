@@ -1,83 +1,88 @@
 // Spanish (es-CL) locale. Shares non-translatable data (contact, skills,
 // certifications, social links) with resume.en.js via spread; the experience
 // overrides are index-coupled to the EN array order.
-import { resumeData as en } from './resume.en';
+import { resumeData as en, kairosReport } from './resume.en.js';
 
 const experienceEs = [
   {
-    period: 'Mar 2026 - Presente',
     company: 'Grupo Falabella',
+    duration: '9 meses',
     workType: 'Híbrido',
     responsibilities: [
-      'Lidero Kairos, la AI Developer Platform (plataforma agéntica) del Grupo Falabella: multi-tenant, donde los equipos crean, despliegan y operan aplicaciones y agentes de IA generativa en autoservicio, con acceso gobernado a modelos, permisos granulares, trazabilidad de uso y control de costos.',
-      'Habilito capacidades de IA para los equipos de la compañía, coordinando un equipo multidisciplinario (ingenieros de plataforma IA, arquitectos de agentes, DevSecOps) y recursos internos y externos.',
-      'Asesoro iniciativas de IA de distintas áreas en conjunto con arquitectos GenAI: definimos estándares técnicos comunes y ajustamos el roadmap de la plataforma para que se apliquen a través de ella.',
-      'Impulso la estandarización de agentes e integraciones vía MCP en la plataforma, definiendo una vía gobernada para su adopción en casos de uso de retail y financieros.',
-      'Promuevo el desarrollo de capacidades de IA en toda la organización mediante la iniciativa InnerSource de Kairos, fomentando una cultura de decisiones basadas en datos e impulsando a la compañía a ser AI-driven.',
+      'Lideré el equipo de Kairos. Con la plataforma, los equipos de banca y retail pudieron crear aplicaciones y agentes de IA sin gestionar por separado el acceso a cada modelo.',
+      'Coordiné el trabajo de ingenieros de plataformas de IA, arquitectos de agentes, especialistas en DevSecOps y proveedores externos.',
+      'Definí con los arquitectos de IA cómo integrar en la plataforma los permisos, la trazabilidad de uso y el control de costos.',
+      'Impulsé el uso de MCP para que los equipos pudieran reutilizar las conexiones entre agentes y herramientas.',
+      'Promoví InnerSource para que otros equipos del grupo pudieran contribuir al desarrollo de Kairos.',
     ],
   },
   {
-    period: 'May 2024 - Feb 2026',
     duration: '1 año 10 meses',
     workType: 'Híbrido',
     responsibilities: [
-      'Líder de la iniciativa GenOps: diseño de la arquitectura fundacional de una plataforma unificada de IA para Falabella Financiero - simplificando el acceso a diversos modelos y reforzando la seguridad, privacidad y gestión de costos del consumo de datos e IA.',
-      'Expositor en Google Cloud Summit Chile 2025 ("Reimaginando la experiencia del cliente con IA conversacional: el caso de Banco Falabella"): soluciones conversacionales sobre Kairos, escaladas de forma segura en el canal WhatsApp del banco para flujos críticos de atención.',
+      'Lideré la iniciativa GenOps y diseñé la arquitectura inicial de Kairos para que los equipos pudieran acceder a distintos modelos de IA con los mismos controles de seguridad, privacidad y costos.',
+      'Banco Falabella usó Kairos para atender consultas de clientes por WhatsApp con IA conversacional.',
+      'Presenté el caso del banco en Google Cloud Summit Chile 2025.',
     ],
   },
   {
-    duration: '1 año 6 meses',
+    period: 'Nov 2023 - Abr 2024',
+    duration: '6 meses',
     responsibilities: [
-      'Liderazgo de los equipos de Developer Experience y estándares de arquitectura de plataforma, con foco en eficiencia operacional.',
-      'Rediseño y automatización de procesos de despliegue, eliminando tareas manuales e ineficiencias y capturando eficiencias anuales.',
-      'Producto de IA generativa que extrae conocimiento de incidentes pasados, reduciendo tiempos de resolución y fortaleciendo la base de conocimiento.',
-      'Evolución y gestión del portafolio de herramientas internas, optimizando el consumo de recursos y presupuesto.',
+      'Lideré el equipo de Developer Experience y definí estándares de arquitectura para las plataformas internas.',
+      'Automaticé pasos manuales del proceso de despliegue y administré el presupuesto de herramientas internas.',
+      'Desarrollé una herramienta de IA generativa que extraía soluciones de incidentes anteriores para enriquecer la base de conocimiento.',
     ],
   },
   {
     duration: '3 años',
     responsibilities: [
-      'Liderazgo del equipo que promueve la adopción de la filosofía DevOps y la mejora continua de procesos en beneficio de la organización.',
-      'Sinergias entre áreas facilitando la colaboración con 5 equipos de plataforma, estandarizando procesos y eliminando esfuerzos duplicados.',
-      'Implementación y estandarización de Backstage (portal interno de desarrolladores), habilitando el autoservicio y mejorando la experiencia de acceso a la información.',
-      'Definición del uso de Kubernetes para todos los equipos de plataforma de Falabella Financiero, en coordinación con proveedores tecnológicos.',
+      'Lideré el equipo que impulsaba la adopción de DevOps. Trabajamos con 5 equipos de plataforma para estandarizar procesos y reducir el trabajo duplicado.',
+      'Implementé Backstage como portal interno para que los desarrolladores pudieran consultar información y acceder a servicios por su cuenta.',
+      'Definí con proveedores tecnológicos los criterios de uso de Kubernetes en Falabella Financiero.',
     ],
   },
   {
     duration: '1 año 4 meses',
     responsibilities: [
-      'Liderazgo del equipo que mejora y propone nuevas tecnologías para que los componentes que implementan DevOps cumplan los últimos estándares de la industria.',
-      'Implementación de monitoreo y alertas avanzadas con Prometheus, mejorando la confiabilidad de los sistemas.',
-      'Impulso del uso de Kubernetes.',
+      'Dirigí el equipo que evaluaba nuevas tecnologías para la fábrica digital.',
+      'Implementé monitoreo y alertas con Prometheus e impulsé la adopción de Kubernetes.',
     ],
   },
   {
     duration: '1 año 9 meses',
     responsibilities: [
-      'Automatización avanzada de infraestructura con Terraform (aumento de 8x en velocidad de entrega).',
-      'Implementación segura y automatizada de la gestión de secretos.',
+      'Introduje un pipeline con plantillas de Terraform para crear clústeres Docker. Pasamos de configurarlos a mano a definir solo las variables de cada entorno.',
+      'Automaticé la gestión de secretos con Vault en los flujos de integración continua.',
     ],
   },
   {
     duration: '2 años 2 meses',
     responsibilities: [
-      'Organización de equipos, mejora de la visibilidad de procesos y guía técnica en buenas prácticas para el equipo DevOps.',
+      'Como consultor independiente, asesoré al equipo de DevOps en integración continua, infraestructura como código y organización del trabajo.',
     ],
   },
   {
-    duration: '1 año 5 meses',
+    period: 'Ene 2016 - Oct 2017',
+    duration: '1 año 10 meses',
     responsibilities: [
-      'Soporte a equipos de desarrollo en infraestructura, CI/CD y herramientas transversales.',
-      'Administración de servidores y entrega de múltiples ambientes a desarrolladores.',
-      'Automatización de procedimientos manuales, por ejemplo: mantención de bases de datos y CMS.',
-      'Administración de base de datos MySQL en alta disponibilidad.',
+      'Administré infraestructura, entornos de desarrollo y herramientas de integración y despliegue continuo.',
+      'Automaticé el mantenimiento de bases de datos y gestores de contenido. Administré MySQL en alta disponibilidad.',
     ],
   },
   {
-    duration: '3 años 7 meses',
+    period: 'Jul 2012 - Dic 2015',
+    duration: '3 años 6 meses',
     responsibilities: [
-      'Administración de Linux y AIX, soporte de IBM Virtual I/O y almacenamiento.',
-      'Desarrollo de scripts en Bash y Python, soporte de Nagios.',
+      'Administré servidores Linux y AIX, sistemas de almacenamiento e IBM Virtual I/O Server.',
+      'Automaticé tareas con Bash y Python y di soporte al monitoreo con Nagios.',
+    ],
+  },
+  {
+    duration: '1 año 1 mes',
+    responsibilities: [
+      'Di soporte a sistemas críticos Unix, OpenVMS y Windows de grandes empresas.',
+      'Virtualicé servidores HP AlphaServer sobre x86 y administré VMware ESXi.',
     ],
   },
 ];
@@ -85,8 +90,21 @@ const experienceEs = [
 export const resumeData = {
   ...en,
   profile: {
-    text: `Lidero Kairos, la plataforma de IA del Grupo Falabella, junto a un equipo multidisciplinario. Tengo más de 15 años de experiencia en sistemas, DevOps y plataformas. Mi foco es que los equipos puedan desarrollar y operar aplicaciones y agentes de IA con autonomía, seguridad y control de costos.`,
+    text: `Creé <strong>Kairos</strong>, la plataforma de IA del Grupo Falabella, y lideré al equipo que la hizo crecer. En octubre de 2026, el grupo reportó <a href="${kairosReport}">65 aplicaciones en producción</a>. Tengo más de 15 años en infraestructura, DevOps e IA. Busco liderar plataformas de IA o equipos de ingeniería.`,
   },
+  highlights: [
+    {
+      title: 'Creación de Kairos',
+      story: { href: 'https://mfaundez.com/#kairos', label: 'Ver historia' },
+      detail:
+        'Ideé Kairos y construí la primera versión desde cero en Falabella Financiero. Con el equipo la convertimos en la plataforma de IA del Grupo Falabella.',
+    },
+    {
+      title: 'Liderazgo e influencia transversal',
+      detail:
+        'Al principio había dudas sobre Kairos. Les mostré una versión funcionando a Arquitectura, Datos, DataOps y Seguridad, respondí sus objeciones y ajustamos juntos la propuesta hasta sacarla adelante.',
+    },
+  ],
   education: [
     {
       degree: 'Magíster en Inteligencia Artificial',
@@ -97,7 +115,7 @@ export const resumeData = {
     {
       degree: 'Diplomado en Gestión y Evaluación de Proyectos Informáticos',
       institution: 'Universidad de Chile',
-      period: '06/2013 - 12/2013',
+      period: 'Jun 2013 - Dic 2013',
       location: 'Santiago, Chile',
     },
     {
@@ -131,7 +149,7 @@ export const resumeData = {
       'GCP · AWS · Azure',
       'Python',
       'Terraform',
-      'FinOps / control de costos',
+      'FinOps',
     ],
   },
   languages: [

@@ -27,8 +27,8 @@ for (const [locale, page] of Object.entries(localizedPages)) {
   const description = labels[locale].metaDescription;
   const imageAlt =
     locale === 'es'
-      ? 'Mario Faúndez, plataformas de IA, código y música.'
-      : 'Mario Faúndez, AI platforms, code and music. Spanish identity card.';
+      ? 'Mario Faúndez, AI Platform & Engineering Leader. Plataformas de IA, código y música.'
+      : 'Mario Faúndez, AI Platform & Engineering Leader. AI platforms, code and music.';
   const head = [
     `<title>${escape(title)}</title>`,
     `<meta name="description" content="${escape(description)}" />`,

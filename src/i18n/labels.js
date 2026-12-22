@@ -1,9 +1,8 @@
 export const labels = {
   es: {
-    pageTitle: 'Mario Faúndez — CV | AI Platform & GenOps Lead',
+    pageTitle: 'Mario Faúndez — CV | AI Platform & Engineering Leader',
     metaDescription:
-      'Currículum de Mario Faúndez, AI Platform Lead en Grupo Falabella. Experiencia en Kairos, plataformas de IA, DevOps y Platform Engineering. Descarga el CV en español.',
-    resume: 'Currículum',
+      'CV de Mario Faúndez. Más de 15 años en tecnología, de DevOps al liderazgo de Kairos, la plataforma de IA del Grupo Falabella. Descarga el CV en español.',
     downloadPdf: 'Descargar CV',
     pdfHref: '/mario_faundez_cv.es.pdf',
     fullProfile: 'Ver perfil completo',
@@ -17,6 +16,7 @@ export const labels = {
     skillCategories: { 'Change Maker': 'Estrategia y liderazgo', IT: 'Plataformas y tecnología' },
     sections: {
       profile: 'Perfil',
+      highlights: 'Logros destacados',
       education: 'Formación',
       experience: 'Experiencia',
       findMeOnline: 'Enlaces',
@@ -27,10 +27,9 @@ export const labels = {
     },
   },
   en: {
-    pageTitle: 'Mario Faúndez — Resume | AI Platform & GenOps Lead',
+    pageTitle: 'Mario Faúndez — Resume | AI Platform & Engineering Leader',
     metaDescription:
-      'Mario Faúndez’s resume, AI Platform Lead at Falabella Group. Experience in Kairos, AI platforms, DevOps and Platform Engineering. Download the English CV.',
-    resume: 'Resume',
+      'Mario Faúndez’s resume. Over 15 years in technology, from DevOps to leading Kairos, Falabella Group’s AI platform. Download the English CV.',
     downloadPdf: 'Download CV',
     pdfHref: '/mario_faundez_cv.en.pdf',
     fullProfile: 'View full profile',
@@ -44,6 +43,7 @@ export const labels = {
     skillCategories: { 'Change Maker': 'Strategy & leadership', IT: 'Platforms & technology' },
     sections: {
       profile: 'Profile',
+      highlights: 'Selected achievements',
       education: 'Education',
       experience: 'Experience',
       findMeOnline: 'Links',
