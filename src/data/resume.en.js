@@ -12,19 +12,19 @@ export const resumeData = {
     },
   },
   profile: {
-    text: `I created <strong>Kairos</strong>, Falabella Group’s AI platform, and led the team that grew it. In October 2026, the group reported <a href="${kairosReport}">65 applications in production</a>. I have over 15 years in infrastructure, DevOps and AI. I’m looking to lead AI platforms or engineering teams.`,
+    text: `I took <strong>Kairos</strong> from an idea to Falabella Group’s AI platform. In October 2026, the group reported <a href="${kairosReport}">65 applications in production</a>. I have over 15 years in infrastructure, DevOps and AI. I’m looking to lead AI platforms or engineering teams.`,
   },
   highlights: [
     {
       title: 'Building Kairos from scratch',
       story: { href: 'https://mfaundez.com/en/#kairos', label: 'Read story' },
       detail:
-        'I conceived Kairos and built the first version at Falabella Financiero. Together, our team turned it into the AI platform for Falabella Group.',
+        'I created Kairos at Falabella Financiero so each team didn’t have to sort out model access, permissions and costs on its own.',
     },
     {
       title: 'Cross-functional leadership and influence',
       detail:
-        'There were doubts about Kairos at first. I showed Architecture, Data, DataOps and Security a working version, addressed their objections and refined the proposal with them until we got it off the ground.',
+        'There were doubts at first. I showed the working platform to Architecture, Data, DataOps and Security, teams that didn’t report to me. I addressed their objections and we refined the proposal together.',
     },
   ],
 
@@ -70,8 +70,8 @@ export const resumeData = {
       location: 'Santiago, Chile',
       workType: 'Hybrid',
       responsibilities: [
-        'Led the Kairos team as we gave banking and retail developers self-service access to AI models for their applications and agents.',
-        'Coordinated AI platform engineers, agent architects, DevSecOps specialists and external partners.',
+        'Led the Kairos platform, which gave banking and retail developers self-service access to AI models for their applications and agents.',
+        'Worked with platform, architecture and security teams, as well as external partners, to grow Kairos across the group.',
         'Worked with AI architects to build permissions, usage tracking and cost controls into the platform.',
         'Promoted the Model Context Protocol (MCP) as a common way for agents to connect to tools across teams.',
         'Promoted InnerSource so other teams across the group could contribute to Kairos.',
@@ -87,7 +87,7 @@ export const resumeData = {
       responsibilities: [
         'Led GenOps and designed the initial architecture for Kairos so teams could use multiple AI models with consistent security, privacy and cost controls.',
         'Banco Falabella used Kairos to answer customer questions on WhatsApp with conversational AI.',
-        'Presented the bank’s case study at Google Cloud Summit Chile 2025.',
+        'Presented Kairos at Google Cloud Summit Chile 2025, as part of Banco Falabella’s case study.',
       ],
     },
     {

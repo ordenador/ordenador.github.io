@@ -9,8 +9,8 @@ const experienceEs = [
     duration: '9 meses',
     workType: 'Híbrido',
     responsibilities: [
-      'Lideré el equipo de Kairos. Con la plataforma, los equipos de banca y retail pudieron crear aplicaciones y agentes de IA sin gestionar por separado el acceso a cada modelo.',
-      'Coordiné el trabajo de ingenieros de plataformas de IA, arquitectos de agentes, especialistas en DevSecOps y proveedores externos.',
+      'Lideré la plataforma Kairos, con la que los equipos de banca y retail pudieron crear aplicaciones y agentes de IA sin gestionar por separado el acceso a cada modelo.',
+      'Trabajé con equipos de plataforma, arquitectura y seguridad, y con proveedores externos, para hacer crecer Kairos en el grupo.',
       'Definí con los arquitectos de IA cómo integrar en la plataforma los permisos, la trazabilidad de uso y el control de costos.',
       'Impulsé el uso de MCP para que los equipos pudieran reutilizar las conexiones entre agentes y herramientas.',
       'Promoví InnerSource para que otros equipos del grupo pudieran contribuir al desarrollo de Kairos.',
@@ -22,7 +22,7 @@ const experienceEs = [
     responsibilities: [
       'Lideré la iniciativa GenOps y diseñé la arquitectura inicial de Kairos para que los equipos pudieran acceder a distintos modelos de IA con los mismos controles de seguridad, privacidad y costos.',
       'Banco Falabella usó Kairos para atender consultas de clientes por WhatsApp con IA conversacional.',
-      'Presenté el caso del banco en Google Cloud Summit Chile 2025.',
+      'Presenté Kairos en Google Cloud Summit Chile 2025, como parte del caso de Banco Falabella.',
     ],
   },
   {
@@ -90,19 +90,19 @@ const experienceEs = [
 export const resumeData = {
   ...en,
   profile: {
-    text: `Creé <strong>Kairos</strong>, la plataforma de IA del Grupo Falabella, y lideré al equipo que la hizo crecer. En octubre de 2026, el grupo reportó <a href="${kairosReport}">65 aplicaciones en producción</a>. Tengo más de 15 años en infraestructura, DevOps e IA. Busco liderar plataformas de IA o equipos de ingeniería.`,
+    text: `Llevé <strong>Kairos</strong> de una idea a la plataforma de IA del Grupo Falabella. En octubre de 2026, el grupo reportó <a href="${kairosReport}">65 aplicaciones en producción</a>. Tengo más de 15 años en infraestructura, DevOps e IA. Busco liderar plataformas de IA o equipos de ingeniería.`,
   },
   highlights: [
     {
       title: 'Creación de Kairos',
       story: { href: 'https://mfaundez.com/#kairos', label: 'Ver historia' },
       detail:
-        'Ideé Kairos y construí la primera versión desde cero en Falabella Financiero. Con el equipo la convertimos en la plataforma de IA del Grupo Falabella.',
+        'Creé Kairos en Falabella Financiero para que cada equipo no tuviera que resolver por su cuenta el acceso a modelos, los permisos y los costos.',
     },
     {
       title: 'Liderazgo e influencia transversal',
       detail:
-        'Al principio había dudas sobre Kairos. Les mostré una versión funcionando a Arquitectura, Datos, DataOps y Seguridad, respondí sus objeciones y ajustamos juntos la propuesta hasta sacarla adelante.',
+        'Al principio había dudas. Les mostré la plataforma funcionando a Arquitectura, Datos, DataOps y Seguridad, áreas que no dependían de mí. Respondí sus objeciones y ajustamos juntos la propuesta.',
     },
   ],
   education: [
