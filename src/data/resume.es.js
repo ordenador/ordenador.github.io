@@ -9,17 +9,17 @@ const experienceEs = [
     duration: '9 meses',
     workType: 'Híbrido',
     responsibilities: [
-      'Lideré la plataforma Kairos, con la que los equipos de banca y retail pudieron crear aplicaciones y agentes de IA sin gestionar por separado el acceso a cada modelo.',
-      'Trabajé con equipos de plataforma, arquitectura y seguridad, y con proveedores externos, para hacer crecer Kairos en el grupo.',
-      'Definí con los arquitectos de IA cómo integrar en la plataforma los permisos, la trazabilidad de uso y el control de costos.',
-      'Promoví InnerSource para que otros equipos del grupo pudieran contribuir al desarrollo de Kairos.',
+      'Lideré la plataforma Kairos. Con ella, los equipos de banca y retail crearon aplicaciones y agentes de IA sin gestionar el acceso a cada modelo.',
+      'Trabajé con plataforma, arquitectura, seguridad y proveedores externos para llevar Kairos a más equipos del grupo.',
+      'Definí con los arquitectos de IA cómo manejar los permisos, la trazabilidad y los costos en la plataforma.',
+      'Promoví InnerSource para que otros equipos pudieran contribuir a Kairos.',
     ],
   },
   {
     duration: '1 año 10 meses',
     workType: 'Híbrido',
     responsibilities: [
-      'Lideré la iniciativa GenOps y diseñé la arquitectura inicial de Kairos para que los equipos pudieran acceder a distintos modelos de IA con los mismos controles de seguridad, privacidad y costos.',
+      'Lideré la iniciativa GenOps y diseñé la arquitectura inicial de Kairos. El objetivo era usar distintos modelos de IA con los mismos controles de seguridad, privacidad y costos.',
       'Banco Falabella usó Kairos para atender consultas de clientes por WhatsApp con IA conversacional.',
       'Presenté Kairos en Google Cloud Summit Chile 2025, como parte del caso de Banco Falabella.',
     ],
@@ -29,15 +29,15 @@ const experienceEs = [
     duration: '6 meses',
     responsibilities: [
       'Lideré el equipo de Developer Experience y definí estándares de arquitectura para las plataformas internas.',
-      'Automaticé pasos manuales del proceso de despliegue y administré el presupuesto de herramientas internas.',
-      'Desarrollé una herramienta de IA generativa que extraía soluciones de incidentes anteriores para enriquecer la base de conocimiento.',
+      'Automaticé pasos manuales del despliegue y administré el presupuesto de herramientas internas.',
+      'Desarrollé una herramienta de IA generativa que extraía soluciones de incidentes anteriores y las agregaba a la base de conocimiento.',
     ],
   },
   {
     duration: '3 años',
     responsibilities: [
       'Lideré el equipo que impulsaba la adopción de DevOps. Trabajamos con 5 equipos de plataforma para estandarizar procesos y reducir el trabajo duplicado.',
-      'Implementé Backstage como portal interno para que los desarrolladores pudieran consultar información y acceder a servicios por su cuenta.',
+      'Implementé Backstage como portal interno para que los desarrolladores encontraran información y servicios por su cuenta.',
       'Definí con proveedores tecnológicos los criterios de uso de Kubernetes en Falabella Financiero.',
     ],
   },
@@ -96,12 +96,12 @@ export const resumeData = {
       title: 'Creación de Kairos',
       story: { href: 'https://mfaundez.com/#kairos', label: 'Ver historia' },
       detail:
-        'Creé Kairos en Falabella Financiero para que cada equipo no tuviera que resolver por su cuenta el acceso a modelos, los permisos y los costos.',
+        'Cada equipo tenía que ver por su cuenta el acceso a los modelos, los permisos y los costos. Creé Kairos para resolver eso una sola vez.',
     },
     {
-      title: 'Liderazgo e influencia transversal',
+      title: 'Trabajo con otras áreas',
       detail:
-        'Al principio había dudas. Les mostré la plataforma funcionando a Arquitectura, Datos, DataOps y Seguridad, áreas que no dependían de mí. Respondí sus objeciones y ajustamos juntos la propuesta.',
+        'Al principio había dudas. Arquitectura, Datos, DataOps y Seguridad no dependían de mí. Les mostré Kairos funcionando, escuché sus objeciones y lo fuimos ajustando juntos.',
     },
   ],
   education: [

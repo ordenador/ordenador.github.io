@@ -179,7 +179,7 @@ async def run(args):
             check(schema['inLanguage'] == locale, 'Schema language')
             story = await page.locator('.story-link').get_attribute('href')
             check(story == 'https://mfaundez.com' + path + '#kairos', 'Localized link to the project story')
-            leadership = 'Liderazgo e influencia transversal' if locale == 'es' else 'Cross-functional leadership and influence'
+            leadership = 'Trabajo con otras áreas' if locale == 'es' else 'Working with other teams'
             check(await page.locator('.highlights-section h3').last.inner_text() == leadership, 'Leadership highlight in the selected language')
             check('worksFor' not in schema['mainEntity'], 'No current employer asserted')
             check(await page.locator('.experience-item .entry-period').first.inner_text() == 'Mar 2026 - Nov 2026', 'Latest role closed')
