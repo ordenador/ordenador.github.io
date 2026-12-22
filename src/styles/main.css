@@ -2,7 +2,7 @@
   font-family: 'Schibsted Grotesk';
   src: url('/fonts/schibsted-grotesk-latin.woff2') format('woff2');
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 900;
   font-display: swap;
 }
 :root {
@@ -20,8 +20,18 @@
 }
 body {
   margin: 0;
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li,
+.profile-section {
+  text-wrap: pretty;
 }
 a {
   color: var(--link);
@@ -105,7 +115,7 @@ dl {
 }
 .language-switcher a {
   display: inline-flex;
-  min-width: 36px;
+  min-width: 40px;
   min-height: 44px;
   align-items: center;
   justify-content: center;
@@ -146,13 +156,8 @@ dl {
 .resume {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 40px 32px 64px;
+  padding: 32px 32px 64px;
   outline: none;
-}
-.document-type {
-  font-size: 15px;
-  color: var(--secondary);
-  margin-bottom: 20px;
 }
 .resume-header {
   display: flex;
@@ -161,15 +166,16 @@ dl {
   gap: 32px;
 }
 h1 {
-  font-size: clamp(32px, 4vw, 52px);
+  font-size: clamp(2rem, 4vw, 3.25rem);
   font-weight: 650;
-  letter-spacing: -2px;
+  letter-spacing: -0.035em;
   line-height: 1.12;
 }
 .professional-title {
-  font-size: 21px;
-  line-height: 1.45;
-  margin-top: 12px;
+  font-size: 1.3125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-top: 8px;
   color: var(--link);
 }
 .contact-info {
@@ -198,11 +204,15 @@ h1 {
   height: 15px;
 }
 .profile-section {
-  max-width: 790px;
-  margin: 28px 0 48px;
-  font-size: 18px;
-  line-height: 1.65;
+  max-width: 68ch;
+  margin: 24px 0 40px;
+  font-size: 1.125rem;
+  line-height: 1.6;
   color: #393d46;
+}
+.profile-section a {
+  display: inline-block;
+  max-width: 100%;
 }
 .profile-section strong {
   font-weight: 600;
@@ -210,52 +220,69 @@ h1 {
 }
 .main-content-grid {
   display: grid;
-  grid-template-columns: minmax(0, 2.1fr) minmax(240px, 1fr);
-  gap: 64px;
+  grid-template-columns: minmax(0, 1.72fr) minmax(270px, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: 'experience highlights' 'experience details';
+  gap: 36px clamp(32px, 4.5vw, 64px);
   align-items: start;
 }
+.experience-section {
+  grid-area: experience;
+}
+.highlights-section {
+  grid-area: highlights;
+}
+aside {
+  grid-area: details;
+}
 .section-title {
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 650;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.02em;
   line-height: 1.3;
-  padding-bottom: 14px;
-  margin-bottom: 28px;
+  padding-bottom: 12px;
+  margin-bottom: 22px;
   border-bottom: 1px solid var(--rule);
 }
 h3 {
-  font-size: 17px;
+  font-size: 1.125rem;
   font-weight: 650;
-  line-height: 1.45;
-  letter-spacing: -0.2px;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
 }
 .experience-item {
-  margin-bottom: 32px;
-  padding-bottom: 32px;
+  margin-bottom: 26px;
+  padding-bottom: 26px;
   border-bottom: 1px solid var(--rule);
 }
 .entry-heading {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
 }
 .institution-name {
-  font-size: 15px;
+  font-size: 1rem;
+  font-weight: 500;
   color: var(--secondary);
   margin-top: 2px;
 }
+.entry-period,
+.meta-info {
+  font-size: 0.875rem;
+  color: var(--secondary);
+}
 .entry-period {
-  font-size: 14px;
-  color: var(--link);
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
 }
 .meta-info {
   margin-top: 2px;
-  color: var(--secondary);
-  font-size: 13px;
   line-height: 1.55;
 }
 .entry-summary {
-  margin-top: 16px;
+  margin-top: 12px;
 }
 .description-list {
   padding-left: 20px;
@@ -291,22 +318,36 @@ h3 {
   padding-bottom: 0;
   margin-bottom: 8px;
 }
+/* On wide screens the whole career fills the main column. Phones, and browsers
+   without ::details-content, keep the native disclosure. */
+@supports selector(details::details-content) {
+  @media screen and (min-width: 801px) {
+    .career-history summary {
+      display: none;
+    }
+    .career-history::details-content {
+      content-visibility: visible;
+    }
+    .career-history {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .earlier-experience {
+      padding-top: 0;
+    }
+  }
+}
 aside section {
   margin-bottom: 36px;
 }
-aside .section-title {
-  font-size: 18px;
-  margin-bottom: 20px;
-  padding-bottom: 14px;
-}
 aside h3 {
-  font-size: 15px;
+  font-size: 1rem;
 }
 aside p,
 aside li,
 aside dl {
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 .skill-group + .skill-group {
   margin-top: 20px;
@@ -315,11 +356,41 @@ aside dl {
   margin-top: 6px;
   color: var(--secondary);
 }
+.highlight-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.story-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  min-height: 44px;
+  min-width: 44px;
+  margin-block: -10px;
+  text-decoration: none;
+}
+.story-link .icon {
+  width: 16px;
+  height: 16px;
+}
+@media screen {
+  .highlight-heading:has(.story-link) + p {
+    margin-top: 10px;
+  }
+}
+.highlights-section p {
+  color: var(--ink);
+}
 .education-item + .education-item {
   margin-top: 24px;
 }
 .education-item .institution-name {
-  font-size: 14px;
+  font-size: 0.9375rem;
 }
 .education-detail {
   font-size: 13px;
@@ -364,6 +435,9 @@ dd {
   gap: 6px;
   text-decoration: none;
 }
+.findme-section .link-url {
+  display: none;
+}
 .findme-section .icon {
   width: 14px;
   height: 14px;
@@ -391,21 +465,28 @@ dd {
   }
   .main-content-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
+    grid-template-areas: 'highlights' 'experience' 'details';
+    grid-template-rows: auto;
+    gap: 32px;
   }
   .resume-header {
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
   }
   .contact-info {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 4px 18px;
     text-align: left;
+    padding: 0;
   }
   .contact-info .profile-link {
     justify-content: flex-start;
+    margin-top: 0;
   }
   .profile-section {
-    font-size: 16px;
-    margin-bottom: 36px;
+    font-size: 1rem;
+    margin: 20px 0 28px;
   }
   aside {
     display: grid;
@@ -421,8 +502,9 @@ dd {
 }
 @media (max-width: 520px) {
   .site-toolbar {
-    padding: 16px 20px;
-    gap: 10px;
+    padding: 12px clamp(16px, 5vw, 20px);
+    min-height: 68px;
+    gap: 8px;
   }
   .site-home {
     font-size: 12px;
@@ -431,11 +513,11 @@ dd {
     display: none;
   }
   .toolbar-actions {
-    gap: 10px;
+    gap: 6px;
   }
   .download-pdf-btn {
     font-size: 13px;
-    padding: 9px 12px;
+    padding: 9px 10px;
     gap: 6px;
   }
   .download-pdf-btn .icon {
@@ -446,30 +528,42 @@ dd {
     display: none;
   }
   .resume {
-    padding: 28px 20px 48px;
+    padding: 16px clamp(16px, 5vw, 20px) 40px;
   }
-  .document-type {
-    margin-bottom: 16px;
-    font-size: 14px;
+  .resume-header {
+    gap: 12px;
   }
-  h1 {
-    letter-spacing: -1.1px;
-  }
-  .professional-title {
-    font-size: 18px;
-  }
-  .contact-info {
-    font-size: 13px;
-    overflow-wrap: anywhere;
+  .main-content-grid {
+    gap: 24px;
   }
   .profile-section {
-    margin-top: 24px;
+    margin: 16px 0 18px;
+    line-height: 1.5;
+  }
+  .highlights-section p {
+    line-height: 1.5;
+  }
+  .highlights-section .skill-group + .skill-group {
+    margin-top: 16px;
+  }
+  .professional-title {
+    font-size: 1.125rem;
+    text-wrap: balance;
+  }
+  .contact-info {
+    gap: 4px 12px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
   }
   .section-title {
-    margin-bottom: 24px;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
   }
   h3 {
-    font-size: 17px;
+    font-size: 1.0625rem;
+  }
+  .entry-heading {
+    flex-direction: column;
   }
   .experience-item {
     margin-bottom: 28px;
@@ -492,6 +586,21 @@ dd {
     gap: 12px;
   }
 }
+@media screen and (max-width: 360px) {
+  .download-pdf-btn .icon {
+    display: none;
+  }
+  .professional-title {
+    font-size: 1.0625rem;
+  }
+  .contact-info {
+    font-size: 0.8125rem;
+  }
+  .profile-section,
+  .highlights-section p {
+    letter-spacing: -0.01em;
+  }
+}
 @media print {
   :root {
     background: white;
@@ -509,9 +618,6 @@ dd {
     max-width: none;
     padding: 0;
     margin: 0;
-  }
-  .document-type {
-    display: none;
   }
   .main-content-grid {
     display: block;
@@ -545,8 +651,11 @@ dd {
   .contact-info .profile-link {
     justify-content: flex-end;
   }
-  .section-title,
-  aside .section-title {
+  .highlights-section {
+    margin-bottom: 16pt;
+    break-inside: avoid;
+  }
+  .section-title {
     font-size: 13pt;
     padding-bottom: 6pt;
     margin-bottom: 12pt;
@@ -570,6 +679,7 @@ dd {
     gap: 4pt;
   }
   .entry-summary,
+  .highlights-section p,
   .description-list,
   aside p,
   aside li,

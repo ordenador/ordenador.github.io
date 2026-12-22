@@ -9,7 +9,7 @@ export default function Skills() {
       {Object.entries(data.skills).map(([category, skills]) => (
         <div className="skill-group" key={category}>
           <h3>{labels.skillCategories[category] ?? category}</h3>
-          <p>{skills.join(' · ')}</p>
+          <p>{skills.join(' · ').replaceAll(' ·', '\u00a0·')}</p>
         </div>
       ))}
     </section>

@@ -1,0 +1,91 @@
+@page {
+  size: A4;
+  margin: 15mm 17mm;
+}
+body {
+  text-wrap: pretty;
+  font:
+    10pt/1.32 Arial,
+    'Liberation Sans',
+    sans-serif;
+  color: #253144;
+  margin: 0;
+}
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+a {
+  color: #002878;
+}
+h1 {
+  font-size: 25pt;
+  letter-spacing: -0.6pt;
+}
+header {
+  font-size: 9.5pt;
+  color: #384347;
+}
+.title {
+  font-size: 13pt;
+  font-weight: 700;
+  color: #a33e08;
+  margin-bottom: 6pt;
+}
+.profile {
+  margin-top: 12pt;
+  font-size: 10.5pt;
+}
+a {
+  text-decoration: none;
+}
+.highlights strong {
+  color: #002878;
+}
+.highlights p + p {
+  margin-top: 5pt;
+}
+.profile a {
+  font-weight: 700;
+  white-space: nowrap;
+}
+h2 {
+  font-size: 12pt;
+  margin: 11pt 0 6pt;
+  padding-bottom: 3pt;
+  border-bottom: 1pt solid currentColor;
+  break-after: avoid;
+}
+h3 {
+  text-wrap: balance;
+  font-size: 11pt;
+}
+.company {
+  color: #8f3909;
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin: 2pt 0 3pt;
+}
+article {
+  margin-top: 8pt;
+  break-inside: avoid;
+}
+ul {
+  padding-left: 13pt;
+}
+li + li,
+p + p {
+  margin-top: 2pt;
+}
+span {
+  white-space: nowrap;
+}
+.languages {
+  margin-top: 5pt;
+}

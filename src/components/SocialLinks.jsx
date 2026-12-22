@@ -11,7 +11,10 @@ export default function SocialLinks() {
         {data.socialLinks.map((link) => (
           <li key={link.platform}>
             <a href={link.url} target="_blank" rel="noopener noreferrer">
-              {link.platform === 'linkedin' ? 'LinkedIn' : 'GitHub'}
+              <span className="link-name">
+                {link.platform === 'linkedin' ? 'LinkedIn' : 'GitHub'}
+              </span>
+              <span className="link-url">{link.display}</span>
               <Icon name="external" />
             </a>
           </li>

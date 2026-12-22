@@ -1,6 +1,7 @@
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App from './src/App';
+import { resumeData } from './src/data/resume.en';
 import { LocaleProvider } from './src/i18n/LocaleContext';
 import { labels } from './src/i18n/labels';
 import { localizedPages, siteOrigin, personId } from './site.config.mjs';
@@ -28,8 +29,7 @@ export function render(locale) {
         name: 'Mario Faúndez',
         alternateName: ['Mario Faundez', 'ordenador'],
         url: 'https://mfaundez.com/',
-        jobTitle: 'AI Platform Lead (GenOps Lead)',
-        worksFor: { '@type': 'Organization', name: 'Grupo Falabella' },
+        jobTitle: resumeData.personalInfo.title,
         sameAs: ['https://www.linkedin.com/in/mariofaundez', 'https://github.com/ordenador'],
       },
     },

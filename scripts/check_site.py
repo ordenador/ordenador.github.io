@@ -18,10 +18,10 @@ from pypdf import PdfReader
 ORIGIN = 'https://ordenador.cl'
 LOCALES = {'es': '/', 'en': '/en/'}
 SOURCE_CONTENT = ('.experience-item h3, .experience-item .institution-name, .experience-item .entry-summary, '
-                  '.experience-item .description-list li, .education-item h3, .education-item p, '
+                  '.experience-item .entry-period, .experience-item .description-list li, .education-item h3, .education-item p, '
                   '.profile-section > div, .skill-group h3, .skill-group p, .certification-group h3, '
                   '.certification-group li, .languages-section dt, .languages-section dd, .interests-section p')
-APPROVED_SCREEN_CSS = '1eb69ebfc6e4ad1efb390fae819ffbf6c6c3e7254f2367ac7e9e1988a342621e'
+EXPECTED_SCREEN_CSS = '663b830b110ca02a3d32e69eeaa4ab810a5556fcfe48db22ffef7fbc346548fd'
 PDF_PATHS = [
     '/mario_faundez_cv.es.pdf', '/mario_faundez_cv.en.pdf',
     '/mario_faundez_cv.pdf', '/cv/ia-aplicada/mario_faundez_cv.es.pdf',
@@ -41,10 +41,15 @@ def pdf_checks(content, path, responsibilities=None, require_compact=True):
         check(len(reader.pages) == 2, f'{path}: approved paper layout has two complete pages; review pagination')
     for value in ['Mario Faúndez', 'Adessa Falabella', 'LATAM Airlines', 'Finalis', 'DevOps Engineer', 'Kairos']:
         check(value in text, f'{path}: missing text {value}')
-    check(text.count('Sysadmin Engineer') == 2, f'{path}: old roles omitted')
+    check(re.sub(r'\s+', ' ', text).count('System Administration Specialist') == 2, f'{path}: old roles omitted')
     normalized = re.sub(r'[^\w]', '', text).casefold()
-    periods = ['Mar2026', 'May2024Feb2026', '112023042025', '112020102023',
-               '072019102020', '102017062019', '062020072022', '062016102017', '062012122015']
+    check('65aplicacionesenproducción' in normalized or '65applicationsinproduction' in normalized, f'{path}: Kairos adoption')
+    check('octubrede2026' in normalized or 'october2026' in normalized, f'{path}: historical metric date')
+    es = '.es.pdf' in path
+    periods = ['Mar2026Nov2026', 'May2024Feb2026', 'Nov2023Abr2024' if es else 'Nov2023Apr2024',
+               'Nov2020Oct2023', 'Jul2019Oct2020', 'Oct2017Jun2019', 'Jun2020Jul2022',
+               'Ene2016Oct2017' if es else 'Jan2016Oct2017', 'Jul2012Dic2015' if es else 'Jul2012Dec2015',
+               'Jun2011Jun2012']
     positions = [normalized.find(period.casefold()) for period in periods]
     check(all(position >= 0 for position in positions), f'{path}: missing career period')
     check(positions == sorted(positions), f'{path}: career order across page/column continuation')
@@ -54,8 +59,10 @@ def pdf_checks(content, path, responsibilities=None, require_compact=True):
     check('/StructTreeRoot' in reader.trailer['/Root'], f'{path}: untagged PDF')
     links = [a.get_object().get('/A', {}).get('/URI', '') for page in reader.pages for a in page.get('/Annots', [])]
     check(any(link.startswith('mailto:') for link in links), f'{path}: no email link')
-    check(any('linkedin.com' in link for link in links), f'{path}: no LinkedIn link')
+    check(any('linkedin.com/in/mariofaundez' in link for link in links), f'{path}: no LinkedIn profile link')
+    check(any('7517751417114091521' in link for link in links), f'{path}: no source for the 65 applications')
     check(not any('mfaundez.com' in link for link in links), f'{path}: unwanted full-profile annotation')
+    check('linkedin.com/in/mariofaundez' in text and 'github.com/ordenador' in text, f'{path}: links must be readable on paper')
     check('Ver perfil completo' not in text and 'View full profile' not in text, f'{path}: unwanted full-profile text')
     expected = 'Capacidades' if '.es.pdf' in path else 'Capabilities'
     check(expected.casefold() in text.casefold(), f'{path}: wrong language')
@@ -83,9 +90,9 @@ async def verify_screen_and_print(browser, base, args):
                 await page.wait_for_selector('.print-continuation')
                 await page.evaluate("window.dispatchEvent(new Event('beforeprint'))")
                 check(await page.locator('main > .print-columns').count() == 1, 'Repeated print preparation is idempotent')
-                check(await page.locator('.experience-item').count() == 9, 'All nine original entries present while printing')
-                check(await page.locator('.print-left-column .education-section').count() == 1, 'Education remains in classic left column')
-                check(await page.locator('.print-right-column .profile-section').count() == 1, 'Profile remains in classic right column')
+                check(await page.locator('.experience-item').count() == 10, 'All ten original entries present while printing')
+                check(await page.locator('.print-right-column .education-section').count() == 1, 'Education follows the achievements in the right column')
+                check(await page.locator('main > .print-columns .print-left-column > .profile-section:first-child').count() == 1, 'Profile opens left column')
                 await page.emulate_media(media='screen')
                 await page.wait_for_function("!document.querySelector('.print-continuation')")
                 check(await page.locator('#resumeContent').inner_html() == dom, 'Print/cancel restores exact original DOM and disclosure state')
@@ -145,10 +152,15 @@ async def run(args):
             await page.locator('.skip-link').focus()
             await page.keyboard.press('Enter')
             check(await page.evaluate('document.activeElement.id') == 'resumeContent', 'Keyboard skip link reaches main')
-            check(await page.locator('.experience-item').count() == 9, 'All nine roles retained in DOM')
+            check(await page.locator('.experience-item').count() == 10, 'All ten roles retained in DOM')
+            check(await page.locator('.experience-item').last.is_visible(), 'Desktop shows the whole career')
+            check(not await page.locator('.career-history summary').is_visible(), 'No disclosure control on desktop')
+            await page.set_viewport_size({'width':390,'height':844})
+            check(not await page.locator('.experience-item').last.is_visible(), 'Phones start with recent roles')
             await page.locator('.career-history summary').click()
             check(await page.locator('.experience-item').last.is_visible(), 'Earlier history must open')
             await page.locator('.career-history summary').click()
+            await page.set_viewport_size({'width':1440,'height':1000})
             expected_pdf = f'/mario_faundez_cv.{locale}.pdf'
             check(await page.locator('.download-pdf-btn').get_attribute('href') == expected_pdf, 'Absolute PDF link')
             other = 'en' if locale == 'es' else 'es'
@@ -165,11 +177,20 @@ async def run(args):
             schema = json.loads(await page.locator('script[type="application/ld+json"]').inner_text())
             check(schema['mainEntity']['@id'] == 'https://mfaundez.com/#mario-faundez', 'Person identity across sites')
             check(schema['inLanguage'] == locale, 'Schema language')
+            story = await page.locator('.story-link').get_attribute('href')
+            check(story == 'https://mfaundez.com' + path + '#kairos', 'Localized link to the project story')
+            leadership = 'Liderazgo e influencia transversal' if locale == 'es' else 'Cross-functional leadership and influence'
+            check(await page.locator('.highlights-section h3').last.inner_text() == leadership, 'Leadership highlight in the selected language')
+            check('worksFor' not in schema['mainEntity'], 'No current employer asserted')
+            check(await page.locator('.experience-item .entry-period').first.inner_text() == 'Mar 2026 - Nov 2026', 'Latest role closed')
+            check(not re.search(r'\b(Presente?|Lidero Kairos|I lead Kairos)\b', await page.locator('main').inner_text()), 'No stale current role')
             for width in [320,390,768,1440]:
                 await page.set_viewport_size({'width':width,'height':900})
                 await page.evaluate('window.scrollTo(0,0)')
                 metrics = await page.evaluate('''() => ({
                   width: innerWidth, scroll: document.documentElement.scrollWidth,
+                  highlights: document.querySelector('.highlights-section').getBoundingClientRect().top,
+                  highlightFont: parseFloat(getComputedStyle(document.querySelector('.highlights-section p')).fontSize),
                   experience: document.querySelector('#experience').getBoundingClientRect().top,
                   skills: document.querySelector('.skills-section').getBoundingClientRect().top,
                   summaryEnd: document.querySelector('.profile-section').getBoundingClientRect().bottom,
@@ -178,10 +199,14 @@ async def run(args):
                 })''')
                 check(metrics['scroll'] <= width, f'{locale}/{width}: horizontal overflow')
                 check(metrics['font'] >= 16, f'{locale}/{width}: body text too small')
+                check(metrics['highlightFont'] >= metrics['font'], 'Achievements should be as legible as experience')
                 check(metrics['experience'] > metrics['summaryEnd'] - 1, 'Experience after profile')
                 if width <= 800:
+                    check(metrics['summaryEnd'] <= metrics['highlights'] < metrics['experience'], 'Mobile highlights follow the profile')
                     check(metrics['experience'] < metrics['skills'], 'Mobile experience before capabilities')
                     check(metrics['experience'] < 850, f'{locale}/{width}: experience buried again')
+                else:
+                    check(abs(metrics['highlights'] - metrics['experience']) < 1, 'Desktop section headings aligned')
                 check(not any('fa-' in name for name in metrics['fonts']), 'No icon font downloads')
             contrast = await page.evaluate(r"""() => {
                 const rgb = text => (text.match(/[\d.]+/g) || []).map(Number);
@@ -212,6 +237,7 @@ async def run(args):
             check(contrast['count'] > 40, 'Contrast audit must inspect rendered text')
             check(not contrast['failures'], f"Text contrast failures: {contrast['failures']}")
             print(f"PASS {locale} text contrast: {contrast['count']} elements, minimum {contrast['minimum']:.2f}:1")
+            await page.set_viewport_size({'width':390,'height':844})
             await page.locator('.career-history summary').focus()
             await page.keyboard.press('Enter')
             check(await page.locator('.career-history').get_attribute('open') is not None, 'Keyboard opens history')
@@ -231,7 +257,8 @@ async def run(args):
             check(await page.locator('.experience-item').last.is_visible(), 'All history visible when printing')
             check(await page.locator('.print-columns').count() == 2, 'Classic first page plus two-column continuation')
             check(await page.locator('main > .print-columns .experience-item').count() == 2, 'Two recent roles fill the first page')
-            check(await page.locator('.print-continuation .experience-item').count() == 7, 'Seven older roles retained in continuation')
+            check(await page.locator('.print-continuation .experience-item').count() == 8, 'Eight older roles retained in continuation')
+            check(not await page.locator('.story-link').is_visible(), 'Story link is for screen only')
             check(not await page.locator('.profile-link').is_visible(), 'Full-profile link hidden only in print')
             geometry = await page.evaluate('''() => [...document.querySelectorAll('.print-columns')].map(grid =>
                 [...grid.children].map(column => { const r = column.getBoundingClientRect();
@@ -246,12 +273,12 @@ async def run(args):
             await page.close()
             print(f'PASS hydrated {locale}: URL/metadata/history/keyboard/print + 4 responsive widths')
 
-            nojs = await browser.new_context(java_script_enabled=False)
+            nojs = await browser.new_context(java_script_enabled=False, viewport={'width':390,'height':844})
             plain = await nojs.new_page()
             response = await plain.goto(base+path)
             check(response.status == 200, 'Static language page serves 200')
             check(await plain.locator('html').get_attribute('lang') == locale, 'Static HTML locale')
-            check(await plain.locator('.experience-item').count() == 9, 'Static complete history')
+            check(await plain.locator('.experience-item').count() == 10, 'Static complete history')
             check('Kairos' in await plain.locator('.profile-section').inner_text(), 'Static profile content')
             await plain.locator('.career-history summary').click()
             check(await plain.locator('.experience-item').last.is_visible(), 'History usable without JS')
@@ -282,14 +309,14 @@ async def run(args):
         await page.goto(base+'/?cv=ia-aplicada&lang=en&utm_source=variant#experience',wait_until='networkidle')
         check(await page.locator('html').get_attribute('lang') == 'es', 'Variant keeps fixed locale')
         check(await page.locator('meta[name="robots"]').get_attribute('content') == 'noindex', 'Variant not promoted to index')
-        check(await page.locator('.experience-item').count() == 9, 'Variant still renders')
+        check(await page.locator('.experience-item').count() == 10, 'Variant still renders')
         href = await page.locator('.language-switcher a[lang="en"]').get_attribute('href')
         check(href == '/en/?utm_source=variant#experience', 'Language switch returns official translated CV explicitly')
         check('cv=ia-aplicada' in page.url, 'Variant query preserved on initial visit')
         for unknown in ['missing-variant', 'constructor', 'toString', '__proto__']:
             await page.goto(base + '/?cv=' + unknown, wait_until='networkidle')
             check(await page.locator('h1').inner_text() == 'Mario Faúndez', 'Unknown/inherited variant uses official CV')
-            check(await page.locator('.experience-item').count() == 9, 'Unknown/inherited variant preserves complete career')
+            check(await page.locator('.experience-item').count() == 10, 'Unknown/inherited variant preserves complete career')
             check(await page.locator('html').get_attribute('lang') == 'es', 'Unknown variant uses URL locale')
         print('PASS legacy params, hash, valid and unknown/inherited variants and official language switch')
 
@@ -320,7 +347,7 @@ async def run(args):
         check(not analytics_requests, f'Automated browser sent analytics: {analytics_requests}')
         screen_css = await page.locator('link[rel="stylesheet"]:not([media="print"])').first.get_attribute('href')
         screen_response = await request.get(base+screen_css)
-        check(hashlib.sha256(await screen_response.body()).hexdigest() == APPROVED_SCREEN_CSS, 'Approved screen CSS unchanged')
+        check(hashlib.sha256(await screen_response.body()).hexdigest() == EXPECTED_SCREEN_CSS, 'Unexpected screen CSS change')
         await verify_screen_and_print(browser, base, args)
         await context.close()
         await browser.close()
