@@ -595,10 +595,24 @@ dd {
   }
   .contact-info {
     font-size: 0.8125rem;
+    gap: 4px 8px;
   }
   .profile-section,
   .highlights-section p {
     letter-spacing: -0.01em;
+  }
+  /* Keep Experience within the first screen, even if one more line wraps. */
+  .resume {
+    padding-top: 8px;
+  }
+  .profile-section {
+    margin: 12px 0 14px;
+  }
+  .main-content-grid {
+    gap: 18px;
+  }
+  .highlights-section .skill-group + .skill-group {
+    margin-top: 12px;
   }
 }
 @media print {
