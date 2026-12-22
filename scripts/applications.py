@@ -21,8 +21,8 @@ CSS = (ROOT / 'scripts/applications.css').read_text()
 # The complete single-column version includes every role.
 SELECTIONS = {
     'executive': ('AI Platform & Engineering Leader', {0: [0, 1], 1: [0, 1, 2], 2: [0], 3: [0]}),
-    'engineering': ('Engineering Leadership · Platforms & DevOps', {0: [1, 4], 1: [0], 2: [0, 1], 3: [0, 1]}),
-    'applied-ai': ('Applied AI · Generative AI & Agents', {0: [0, 3], 1: [0, 1, 2], 2: [2], 3: [1]}),
+    'engineering': ('Engineering Leadership · Platforms & DevOps', {0: [1, 3], 1: [0], 2: [0, 1], 3: [0, 1]}),
+    'applied-ai': ('Applied AI · Generative AI & Agents', {0: [0, 2], 1: [0, 1, 2], 2: [2], 3: [1]}),
 }
 
 

@@ -12,19 +12,19 @@ export const resumeData = {
     },
   },
   profile: {
-    text: `I created <strong>Kairos</strong>, Falabella Group’s AI platform, and led the team that grew it. In October 2026, the group reported <a href="${kairosReport}">65 applications in production</a>. I have over 15 years in infrastructure, DevOps and AI. I’m looking to lead AI platforms or engineering teams.`,
+    text: `I took <strong>Kairos</strong> from an idea to Falabella Group’s AI platform. In October 2026, the group reported <a href="${kairosReport}">65 applications in production</a>. I have over 15 years in infrastructure, DevOps and AI. I’m looking to lead AI platforms or engineering teams.`,
   },
   highlights: [
     {
       title: 'Building Kairos from scratch',
       story: { href: 'https://mfaundez.com/en/#kairos', label: 'Read story' },
       detail:
-        'I conceived Kairos and built the first version at Falabella Financiero. Together, our team turned it into the AI platform for Falabella Group.',
+        'Each team had to work out model access, permissions and costs on its own. I created Kairos as a self-service platform so they could move forward without waiting on tickets.',
     },
     {
-      title: 'Cross-functional leadership and influence',
+      title: 'Working with other teams',
       detail:
-        'There were doubts about Kairos at first. I showed Architecture, Data, DataOps and Security a working version, addressed their objections and refined the proposal with them until we got it off the ground.',
+        'We built Kairos as a team. I worked with Architecture, Data, DataOps and Security, areas that didn’t report to me.',
     },
   ],
 
@@ -70,11 +70,10 @@ export const resumeData = {
       location: 'Santiago, Chile',
       workType: 'Hybrid',
       responsibilities: [
-        'Led the Kairos team as we gave banking and retail developers self-service access to AI models for their applications and agents.',
-        'Coordinated AI platform engineers, agent architects, DevSecOps specialists and external partners.',
-        'Worked with AI architects to build permissions, usage tracking and cost controls into the platform.',
-        'Promoted the Model Context Protocol (MCP) as a common way for agents to connect to tools across teams.',
-        'Promoted InnerSource so other teams across the group could contribute to Kairos.',
+        'Led the Kairos platform. Banking and retail teams used it to build AI applications and agents without managing access to each model.',
+        'Worked with platform, architecture and security teams and external partners to bring Kairos to more teams in the group.',
+        'Worked with AI architects on how the platform would handle permissions, usage tracking and costs.',
+        'Promoted InnerSource so other teams could contribute to Kairos.',
       ],
     },
     {
@@ -85,9 +84,9 @@ export const resumeData = {
       location: 'Santiago, Chile',
       workType: 'Hybrid',
       responsibilities: [
-        'Led GenOps and designed the initial architecture for Kairos so teams could use multiple AI models with consistent security, privacy and cost controls.',
+        'Led GenOps and designed the initial architecture for Kairos. The goal was to use different AI models with the same security, privacy and cost controls.',
         'Banco Falabella used Kairos to answer customer questions on WhatsApp with conversational AI.',
-        'Presented the bank’s case study at Google Cloud Summit Chile 2025.',
+        'Presented Kairos at Google Cloud Summit Chile 2025, as part of Banco Falabella’s case study.',
       ],
     },
     {
@@ -99,7 +98,7 @@ export const resumeData = {
       responsibilities: [
         'Led Developer Experience and defined architecture standards for internal platforms.',
         'Automated manual deployment steps and managed the budget for internal developer tools.',
-        'Built a generative AI tool that extracted solutions from past incidents to expand the support knowledge base.',
+        'Built a generative AI tool that extracted solutions from past incidents and added them to the knowledge base.',
       ],
     },
     {
@@ -110,7 +109,7 @@ export const resumeData = {
       location: 'Santiago, Chile',
       responsibilities: [
         'Led the team driving DevOps adoption. We worked with 5 platform teams to standardize processes and reduce duplicate work.',
-        'Implemented Backstage as an internal developer portal so engineers could find information and access services independently.',
+        'Implemented Backstage as an internal developer portal so engineers could find information and services on their own.',
         'Defined Kubernetes standards for Falabella Financiero with technology vendors.',
       ],
     },
@@ -194,7 +193,7 @@ export const resumeData = {
     IT: [
       'Generative AI',
       'LLMs · RAG',
-      'AI Agents · MCP',
+      'AI Agents',
       'Data & AI Platforms',
       'CI/CD',
       'Infrastructure as Code',
