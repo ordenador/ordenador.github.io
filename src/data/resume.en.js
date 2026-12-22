@@ -73,7 +73,6 @@ export const resumeData = {
         'Led the Kairos platform, which gave banking and retail developers self-service access to AI models for their applications and agents.',
         'Worked with platform, architecture and security teams, as well as external partners, to grow Kairos across the group.',
         'Worked with AI architects to build permissions, usage tracking and cost controls into the platform.',
-        'Promoted the Model Context Protocol (MCP) as a common way for agents to connect to tools across teams.',
         'Promoted InnerSource so other teams across the group could contribute to Kairos.',
       ],
     },
@@ -194,7 +193,7 @@ export const resumeData = {
     IT: [
       'Generative AI',
       'LLMs · RAG',
-      'AI Agents · MCP',
+      'AI Agents',
       'Data & AI Platforms',
       'CI/CD',
       'Infrastructure as Code',

@@ -12,7 +12,6 @@ const experienceEs = [
       'Lideré la plataforma Kairos, con la que los equipos de banca y retail pudieron crear aplicaciones y agentes de IA sin gestionar por separado el acceso a cada modelo.',
       'Trabajé con equipos de plataforma, arquitectura y seguridad, y con proveedores externos, para hacer crecer Kairos en el grupo.',
       'Definí con los arquitectos de IA cómo integrar en la plataforma los permisos, la trazabilidad de uso y el control de costos.',
-      'Impulsé el uso de MCP para que los equipos pudieran reutilizar las conexiones entre agentes y herramientas.',
       'Promoví InnerSource para que otros equipos del grupo pudieran contribuir al desarrollo de Kairos.',
     ],
   },
@@ -141,7 +140,7 @@ export const resumeData = {
     IT: [
       'IA Generativa',
       'LLMs · RAG',
-      'Agentes IA · MCP',
+      'Agentes IA',
       'Plataformas de datos e IA',
       'CI/CD',
       'Infraestructura como código',
