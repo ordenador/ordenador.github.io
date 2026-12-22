@@ -24,7 +24,7 @@ export const resumeData = {
     {
       title: 'Working with other teams',
       detail:
-        'There were doubts at first. Architecture, Data, DataOps and Security didn’t report to me. I showed them Kairos working, listened to their concerns and we kept adjusting it together.',
+        'We built Kairos as a team. I worked with Architecture, Data, DataOps and Security, areas that didn’t report to me.',
     },
   ],
 

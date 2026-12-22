@@ -101,7 +101,7 @@ export const resumeData = {
     {
       title: 'Trabajo con otras áreas',
       detail:
-        'Al principio había dudas. Arquitectura, Datos, DataOps y Seguridad no dependían de mí. Les mostré Kairos funcionando, escuché sus objeciones y lo fuimos ajustando juntos.',
+        'Construimos Kairos en equipo. Trabajé con Arquitectura, Datos, DataOps y Seguridad, áreas que no dependían de mí.',
     },
   ],
   education: [
